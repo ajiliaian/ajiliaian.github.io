@@ -1,38 +1,67 @@
-# Aian Ajili — personal site
+# Aian Ajili — personal website
 
-Vanilla HTML/CSS/JS. No build step and no libraries.
+My personal portfolio website for **SITE 1101: Principles of Information Systems** at ADA University.
+It is themed after House Targaryen from Game of Thrones: black stone, fire and dragons.
 
-## Files
-- `index.html`: all five pages as `<section class="page" data-page="…">`
-- `css/style.css`: theme, hero, pages, transition layers, phone and reduced-motion rules
-- `js/entrance.js`: `ASSETS`, `WORD`, `CONTACT` constants, hero entrance, ambient embers
-- `js/transition.js`: hash router, `goTo(pageId, { direction })`, dot-dragon transition
-- `js/pyre.js`: Home background, a sword planted in a burning pyre behind "AIAN"
-- `js/pages.js`: overlay menu, Fanart 3D gallery, click-to-play project videos, "Copy email", contact flame dots
+- **Live site:** https://ajiliaian.github.io
+- **Repository:** https://github.com/ajiliaian/ajiliaian.github.io
 
-Project videos only play inline when the site is served over http(s), not when `index.html`
-is opened straight from disk (YouTube shows "Error 153" without a referrer). From disk,
-the play button opens the video on YouTube instead.
+## Pages
+
+| Page | What is on it |
+|---|---|
+| Home | Cinematic entrance: my name behind two hills, a sword burning in a pyre, my profile photo and four highlights |
+| About | My background, education and courses, as cards that catch fire on hover |
+| Projects | Project 1 (Logic Gates), Project 2 (Hour of Code) and Project 3 (Robotics), each with title, description and video, plus a link to this repository |
+| Fanart | A 3D rotating gallery of fanart |
+| Contact | LinkedIn, GitHub and email |
+
+Every page has the navigation bar at the top, and the inner pages end with a footer that links to this repository.
+Switching pages plays a transition where a dragon made of dots burns the old page away.
+
+## How it is built
+
+Plain HTML, CSS and JavaScript with the Canvas 2D API. No frameworks, no libraries and no build step,
+so it runs on GitHub Pages as it is.
+
+```
+index.html          all five pages as <section class="page" data-page="…">
+css/style.css       theme, layout, page styles, phone and reduced-motion rules
+js/entrance.js      asset paths, contact details, Home entrance animation, embers
+js/pyre.js          Home background: sword planted in a burning pyre
+js/transition.js    hash router and the dot-dragon page transition
+js/pages.js         menu, About fire cards, project videos, Fanart gallery, Contact
+assets/img/         images (profile photo, fanart)
+```
+
+Each script is wrapped in its own function scope and exposes one small object (`window.Entrance`,
+`window.Pyre`, `window.Fanart`, …), so the modules don't leak variables into each other.
 
 ## Images
-Put the images in `assets/`, then fill in the paths in `ASSETS` at the top of `js/entrance.js`:
 
-| Key | Suggested file |
+Image paths live in the `ASSETS` object at the top of `js/entrance.js`:
+
+| Key | File |
 |---|---|
-| `heroPlate` | `assets/hero-plate.jpg` (1344×752 or larger) |
-| `mounds` | `assets/mounds.png` (transparent, same size as the plate) |
-| `dragonSilhouette` | `assets/dragon.png` (transparent, facing right) |
-| `cardArt` | `assets/card-art.jpg` |
-| `fanart` | `[{ src: "assets/fanart/01.jpg", alt: "…" }, …]` |
-
-If you use your own dragon PNG, adjust `DRAGON_PNG` (mouth, eye, tail, body axis) at the top of `js/transition.js`.
-
-## Add a page
-Add a `<section class="page page-std pre" data-page="newpage" data-title="New page">` and a nav link with `data-page="newpage"`.
+| `cardArt` | `assets/img/profile.jpg`, my profile photo on Home |
+| `fanart` | `[{ src: "assets/img/fanart/01.jpg", alt: "…" }, …]` |
+| `heroPlate`, `mounds`, `dragonSilhouette` | optional; the site draws its own versions in code when empty |
 
 ## Run locally
+
 ```bash
-cd aian-ajili-site
 python3 -m http.server 8642
 ```
-Then open http://localhost:8642. A server is needed because the transition reads image pixels, which browsers block on `file://`.
+
+Then open http://localhost:8642. Opening `index.html` straight from disk mostly works, but YouTube
+refuses to play embedded videos there (Error 153), so the play buttons open YouTube instead.
+
+## Deploy
+
+GitHub Pages serves the site from the root of the `main` branch. Every push to `main` updates
+https://ajiliaian.github.io within a minute or two.
+
+## Built with AI
+
+I built this site with Claude Code (Anthropic) as my AI coding agent. The full conversation is
+exported in `docs/ai-chat.md`.
