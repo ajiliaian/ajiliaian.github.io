@@ -299,6 +299,8 @@ html.intro-pre .logo { opacity: 0; }
     var(--dark);
 }
 .card:hover { border-color: rgba(243, 160, 74, .6); }
+.card.has-art { background-position: center 30%; }
+.card.has-art .card-glyph { display: none; }
 .card-glyph { width: max(20px, calc(30 * var(--u))); height: max(20px, calc(30 * var(--u))); filter: drop-shadow(0 0 6px rgba(243, 160, 74, .5)); transition: transform .4s; }
 .card:hover .card-glyph { transform: scale(1.12); }
 
@@ -311,7 +313,10 @@ html.intro-pre .logo { opacity: 0; }
   font-size: max(11px, calc(11.6 * var(--u))); line-height: 1.3; color: var(--t-c); white-space: nowrap;
 }
 
-.foot a { display: inline-block; padding: 4px 0; transition: color .3s; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.foot a { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; transition: color .3s; }
+.foot-repo svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.foot-repo circle { fill: none; }
 .foot a:hover { color: var(--fire); }
 
 /* the GitHub icon is not shown in the nav on Home (it stays on every other page) */
@@ -516,7 +521,7 @@ html[data-page="home"] .nav-social[data-contact="github"] { display: none; }
 }
 .video-kick .tile-n { font-size: max(20px, calc(26 * var(--u))); letter-spacing: 0; }
 .video-t {
-  margin-top: 8px; font-family: var(--display); font-weight: 500;
+  margin-top: 8px; font-family: var(--body); font-weight: 500;
   font-size: max(18px, calc(22 * var(--u))); line-height: 1.2; color: var(--light);
 }
 .video-d { margin-top: 8px; font-size: max(14px, calc(15 * var(--u))); line-height: 1.5; color: var(--t-c); }
