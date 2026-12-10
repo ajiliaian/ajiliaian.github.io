@@ -509,11 +509,18 @@ html[data-page="home"] .nav-social[data-contact="github"] { display: none; }
 .yt:hover img { transform: scale(1.05); filter: saturate(1) brightness(.9); }
 .yt:hover .yt-play, .yt:focus-visible .yt-play { transform: scale(1.08); background: rgba(200, 55, 45, .55); }
 .yt:focus-visible { outline-offset: -3px; }
-.video-cap {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: max(12px, calc(14 * var(--u))) 4px 2px;
+.video-body { padding: max(12px, calc(16 * var(--u))) 4px 2px; }
+.video-kick {
+  display: flex; align-items: baseline; gap: 12px;
+  font-size: max(11px, calc(12 * var(--u))); letter-spacing: .16em; text-transform: uppercase; color: var(--t-c);
 }
-.video-cap .tile-n { font-size: max(20px, calc(26 * var(--u))); }
+.video-kick .tile-n { font-size: max(20px, calc(26 * var(--u))); letter-spacing: 0; }
+.video-t {
+  margin-top: 8px; font-family: var(--display); font-weight: 500;
+  font-size: max(18px, calc(22 * var(--u))); line-height: 1.2; color: var(--light);
+}
+.video-d { margin-top: 8px; font-size: max(14px, calc(15 * var(--u))); line-height: 1.5; color: var(--t-c); }
+.video-cap { margin-top: 10px; }
 .video-cap a {
   display: inline-block; padding: 6px 0;
   font-size: max(11px, calc(12 * var(--u))); letter-spacing: .16em; text-transform: uppercase;
