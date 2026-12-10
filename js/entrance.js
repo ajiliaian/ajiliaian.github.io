@@ -25,9 +25,9 @@
     // [fallback: built-in SVG-path dragon drawn in code]
     dragonSilhouette: "",
 
-    // Image for the small card on the hero (links to Fanart).   e.g. "assets/card-art.jpg"
-    // [fallback: dark card with a flame glyph]
-    cardArt: "",
+    // Profile photo shown in the small card on the hero (links to Fanart).
+    // [fallback while the file is missing: dark card with a flame glyph]
+    cardArt: "assets/img/profile.jpg",
 
     // Fanart gallery images, shown in the 3D ring on the Fanart page.
     // e.g. [{ src: "assets/fanart/01.jpg", alt: "Describe the artwork" }, …]
