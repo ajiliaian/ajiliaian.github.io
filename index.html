@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aian Ajili — Home</title>
+  <meta name="description" content="Aian Ajili — Web Developer & Computer Science Scholar. Driven by ambition, forged in code.">
+  <meta name="theme-color" content="#0E0A0B">
+  <script>document.documentElement.classList.add('js', 'intro-pre', 'is-locked');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Onest:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= NAV (stays above the transition canvas) ================= -->
+<header class="nav">
+  <a class="logo" href="#home" data-page="home" aria-label="Aian Ajili, home">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="none" stroke="#B8893E" stroke-width="1.5"/>
+      <circle cx="24" cy="24" r="18.5" fill="none" stroke="#B8893E" stroke-width=".6" opacity=".6"/>
+      <path d="M24 8.5c2.2 6.2 9.5 9.4 9.5 18.4a9.5 9.5 0 0 1-19 0c0-4.2 2.1-7.2 4.3-9.3 0 3 1 5.1 3.1 6.2-1.1-5.2 0-10.3 2.1-15.3z" fill="#C8372D"/>
+      <path d="M24 22c1.1 3 4.2 4.2 4.2 8.2a4.2 4.2 0 0 1-8.4 0c0-2 1-3.2 2.1-4.1 0 1.2.8 2.1 1.9 2.3-.9-2.1-.4-4.3.2-6.4z" fill="#FFD27A"/>
+    </svg>
+  </a>
+
+  <nav class="nav-links" aria-label="Main">
+    <ul>
+      <li><a href="#home" data-page="home">Home</a></li>
+      <li><a href="#about" data-page="about">About</a></li>
+      <li><a href="#projects" data-page="projects">Projects</a></li>
+      <li><a href="#fanart" data-page="fanart">Fanart</a></li>
+      <li><a href="#contact" data-page="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav-end">
+    <a class="nav-social" data-contact="linkedin" href="https://www.linkedin.com/in/aian-ajili/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><path d="M7.5 10.2V17M7.5 7v.01M11 17v-6.8M11 13.4c0-2 1.2-3.2 2.8-3.2 1.6 0 2.7 1 2.7 3.2V17"/></svg>
+    </a>
+    <a class="nav-social" data-contact="github" href="https://github.com/ajiliaian" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M6 7.2v9.6M18 9.2c0 5-6.2 3.8-10.6 8"/></svg>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- Mobile / overlay menu -->
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Menu">
+    <ul class="mm-list">
+      <li><a href="#home" data-page="home">Home</a></li>
+      <li><a href="#about" data-page="about">About</a></li>
+      <li><a href="#projects" data-page="projects">Projects</a></li>
+      <li><a href="#fanart" data-page="fanart">Fanart</a></li>
+      <li><a href="#contact" data-page="contact">Contact</a></li>
+    </ul>
+    <div class="mm-social">
+      <a data-contact="linkedin" href="https://www.linkedin.com/in/aian-ajili/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a data-contact="github" href="https://github.com/ajiliaian" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a data-contact="email" href="mailto:[email removed]">Email</a>
+    </div>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- ================= HOME (the entrance stage) ================= -->
+<section class="page stage pre is-active" id="home" data-page="home" data-title="Home" aria-labelledby="home-h">
+  <div class="plate-wrap" aria-hidden="true">
+    <div class="plate-fb"></div>
+    <img class="plate" alt="">
+    <canvas class="pyre"></canvas>
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+  <canvas class="embers" aria-hidden="true"></canvas>
+
+  <div class="fg" aria-hidden="true">
+    <div class="word">AIAN</div>
+    <div class="mound mound-l"><img alt="" crossorigin="anonymous"><div class="mfb"><div class="mfb-shape"></div></div></div>
+    <div class="mound mound-r"><img alt="" crossorigin="anonymous"><div class="mfb"><div class="mfb-shape"></div></div></div>
+  </div>
+
+  <div class="glyphs ui" aria-hidden="true">
+    <svg viewBox="0 0 20 20"><path d="M10 1.5v13.5M6.3 5.8h7.4M10 15v3.5M8.6 3.3 10 1.5l1.4 1.8"/></svg>
+    <svg viewBox="0 0 20 20"><path d="M10 2.2 16.8 10 10 17.8 3.2 10z"/></svg>
+    <svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg>
+    <svg viewBox="0 0 20 20" class="fillg"><circle cx="6" cy="6" r="1.7"/><circle cx="14" cy="6" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="6" cy="14" r="1.7"/><circle cx="14" cy="14" r="1.7"/></svg>
+    <svg viewBox="0 0 20 20"><path d="M10 2v16M2 10h16M4.3 4.3l11.4 11.4M15.7 4.3 4.3 15.7"/></svg>
+    <svg viewBox="0 0 20 20"><path d="M10 1.8c.8 4.9 3.3 7.4 8.2 8.2-4.9.8-7.4 3.3-8.2 8.2-.8-4.9-3.3-7.4-8.2-8.2 4.9-.8 7.4-3.3 8.2-8.2z"/></svg>
+    <svg viewBox="0 0 20 20"><path d="M10 18.5c-3.2-1-5.2-3.2-5.2-6.2 0-1.8.8-3 1.9-3.9M10 18.5c3.2-1 5.2-3.2 5.2-6.2 0-1.8-.8-3-1.9-3.9M10 18.5V9"/><path d="M6.7 8.4C6 6.3 4.3 5.2 2.4 5.6l1.5 1.8M13.3 8.4c.7-2.1 2.4-3.2 4.3-2.8l-1.5 1.8M10 9V2.6L8.4 4.1M10 2.6l1.6 1.5"/></svg>
+  </div>
+
+  <div class="h1 hero">
+    <h1 class="title ui" id="home-h" tabindex="-1"><span>Fire and blood.</span></h1>
+    <p class="body ui"><span>Aian Ajili — Web Developer &amp; Computer Science Scholar. Driven by ambition, forged in code.</span></p>
+    <a class="card ui" href="#fanart" data-page="fanart" aria-label="Open the Fanart gallery">
+      <svg class="card-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1"/><path d="M12 5.2c1 3 5 5 5 9.1a5 5 0 0 1-10 0c0-2.1 1-3.6 2-4.5 0 1.5.7 2.5 1.7 3-.7-2.6-.1-5.1 1.3-7.6z" fill="currentColor"/></svg>
+    </a>
+    <ul class="captions ui">
+      <li class="cap" style="--x:37"><div class="mi"><b>01</b><span>Web Developer<br>AlovCloud</span></div></li>
+      <li class="cap" style="--x:411"><div class="mi"><b>02</b><span>B.Tech Computer Science<br>ADA University</span></div></li>
+      <li class="cap" style="--x:786"><div class="mi"><b>03</b><span>Front-End Development<br>Div Academy</span></div></li>
+      <li class="cap" style="--x:1173"><div class="mi"><b>04</b><span>Python for Data Science<br>IBM</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page page-std pre" id="about" data-page="about" data-title="About" aria-labelledby="about-h">
+  <div class="std-num" aria-hidden="true">02</div>
+  <div class="std-inner">
+    <p class="kicker m"><span>02 — About</span></p>
+    <h2 class="std-h m" id="about-h" tabindex="-1"><span>About</span></h2>
+    <p class="lead m"><span>Aian Ajili — Web Developer &amp; Computer Science Scholar.</span></p>
+    <p class="lead lead-2 m"><span>Driven by ambition, forged in code.</span></p>
+
+    <h3 class="sec-label m"><span>Experience &amp; Education</span></h3>
+    <ul class="tiles tiles-fire">
+      <li class="fire-card fx"><div class="fire-in"><span class="flames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div class="tile"><span class="tile-n">01</span><span><span class="tile-t">Web Developer</span><span class="tile-s">AlovCloud</span></span></div></div></li>
+      <li class="fire-card fx"><div class="fire-in"><span class="flames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div class="tile"><span class="tile-n">02</span><span><span class="tile-t">B.Tech Computer Science</span><span class="tile-s">ADA University</span></span></div></div></li>
+      <li class="fire-card fx"><div class="fire-in"><span class="flames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div class="tile"><span class="tile-n">03</span><span><span class="tile-t">Front-End Development</span><span class="tile-s">Div Academy</span></span></div></div></li>
+      <li class="fire-card fx"><div class="fire-in"><span class="flames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div class="tile"><span class="tile-n">04</span><span><span class="tile-t">Python for Data Science</span><span class="tile-s">IBM</span></span></div></div></li>
+    </ul>
+  </div>
+  <footer class="foot"><a data-contact="email" data-contact-text="email" href="mailto:[email removed]">[email removed]</a></footer>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="page page-std pre" id="projects" data-page="projects" data-title="Projects" aria-labelledby="projects-h">
+  <div class="std-num" aria-hidden="true">03</div>
+  <div class="std-inner">
+    <p class="kicker m"><span>03 — Projects</span></p>
+    <h2 class="std-h m" id="projects-h" tabindex="-1"><span>Projects</span></h2>
+
+    <h3 class="sec-label m"><span>Project videos</span></h3>
+    <ul class="videos">
+      <li class="video fx">
+        <div class="video-frame">
+          <button class="yt" type="button" data-yt="B1xX3IzyamY" aria-label="Play project video 01">
+            <img src="https://i.ytimg.com/vi/B1xX3IzyamY/hqdefault.jpg" alt="" loading="lazy">
+            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+          </button>
+        </div>
+        <p class="video-cap"><span class="tile-n">01</span><a href="https://youtu.be/B1xX3IzyamY" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+      </li>
+      <li class="video fx">
+        <div class="video-frame">
+          <button class="yt" type="button" data-yt="EpHvBqqY4OQ" aria-label="Play project video 02">
+            <img src="https://i.ytimg.com/vi/EpHvBqqY4OQ/hqdefault.jpg" alt="" loading="lazy">
+            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+          </button>
+        </div>
+        <p class="video-cap"><span class="tile-n">02</span><a href="https://youtu.be/EpHvBqqY4OQ" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+      </li>
+      <li class="video fx">
+        <div class="video-frame">
+          <button class="yt" type="button" data-yt="XfaqX0aITNU" aria-label="Play project video 03">
+            <img src="https://i.ytimg.com/vi/XfaqX0aITNU/hqdefault.jpg" alt="" loading="lazy">
+            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+          </button>
+        </div>
+        <p class="video-cap"><span class="tile-n">03</span><a href="https://youtu.be/XfaqX0aITNU" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+      </li>
+    </ul>
+
+    <h3 class="sec-label m"><span>Code</span></h3>
+    <ul class="tiles">
+      <!-- Add a project by copying this block:
+      <li class="tile fx">
+        <span class="tile-n">01</span>
+        <span><span class="tile-t">Project name</span><span class="tile-s">One line about it</span></span>
+      </li>
+      -->
+      <li class="tile tile-link fx">
+        <a data-contact="github" href="https://github.com/ajiliaian" target="_blank" rel="noopener noreferrer">
+          <span class="tile-n">GitHub</span>
+          <span><span class="tile-t" data-contact-text="github">github.com/ajiliaian</span><span class="tile-s">View profile →</span></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <footer class="foot"><a data-contact="email" data-contact-text="email" href="mailto:[email removed]">[email removed]</a></footer>
+</section>
+
+<!-- ================= FANART ================= -->
+<section class="page page-std pre" id="fanart" data-page="fanart" data-title="Fanart" aria-labelledby="fanart-h">
+  <div class="std-num" aria-hidden="true">04</div>
+  <div class="std-inner">
+    <p class="kicker m"><span>04 — Fanart</span></p>
+    <h2 class="std-h m" id="fanart-h" tabindex="-1"><span>Fanart</span></h2>
+
+    <div class="gallery" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Fanart gallery. Use the left and right arrow keys to turn it.">
+      <div class="ring-wrap"><div class="ring"></div></div>
+      <div class="veil" aria-hidden="true"></div>
+    </div>
+    <div class="g-ctrl">
+      <button class="g-btn" type="button" data-dir="-1" aria-label="Previous artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="g-btn" type="button" data-dir="1" aria-label="Next artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <footer class="foot"><a data-contact="email" data-contact-text="email" href="mailto:[email removed]">[email removed]</a></footer>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page page-std pre" id="contact" data-page="contact" data-title="Contact" aria-labelledby="contact-h">
+  <div class="std-num" aria-hidden="true">05</div>
+  <div class="std-inner">
+    <p class="kicker m"><span>05 — Contact</span></p>
+    <h2 class="std-h m" id="contact-h" tabindex="-1"><span>Contact</span></h2>
+
+    <ul class="c-list">
+      <li class="c-row fx">
+        <a class="c-link" data-contact="email" href="mailto:[email removed]">
+          <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 7 9-7"/></svg></span>
+          <span class="c-txt"><span class="c-label">Email</span><span class="c-val" data-contact-text="email">[email removed]</span></span>
+        </a>
+        <button class="c-copy" type="button" data-copy="email" aria-live="polite">Copy email</button>
+      </li>
+      <li class="c-row fx">
+        <a class="c-link" data-contact="linkedin" href="https://www.linkedin.com/in/aian-ajili/" target="_blank" rel="noopener noreferrer">
+          <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><path d="M7.5 10.2V17M7.5 7v.01M11 17v-6.8M11 13.4c0-2 1.2-3.2 2.8-3.2 1.6 0 2.7 1 2.7 3.2V17"/></svg></span>
+          <span class="c-txt"><span class="c-label">LinkedIn</span><span class="c-val" data-contact-text="linkedin">linkedin.com/in/aian-ajili</span></span>
+        </a>
+      </li>
+      <li class="c-row fx">
+        <a class="c-link" data-contact="github" href="https://github.com/ajiliaian" target="_blank" rel="noopener noreferrer">
+          <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M6 7.2v9.6M18 9.2c0 5-6.2 3.8-10.6 8"/></svg></span>
+          <span class="c-txt"><span class="c-label">GitHub</span><span class="c-val" data-contact-text="github">github.com/ajiliaian</span></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <footer class="foot"><a data-contact="email" data-contact-text="email" href="mailto:[email removed]">[email removed]</a></footer>
+</section>
+
+</main>
+
+<!-- Transition layers (decorative) -->
+<canvas id="tx" aria-hidden="true"></canvas>
+<div class="tx-fade" hidden aria-hidden="true"><i class="tx-line"></i></div>
+<div class="sr-only" id="announcer" aria-live="polite"></div>
+
+<script src="js/pyre.js"></script>
+<script src="js/entrance.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/transition.js"></script>
+</body>
+</html>
