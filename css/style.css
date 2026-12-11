@@ -288,7 +288,7 @@ html.intro-pre .logo { opacity: 0; }
 
 .card {
   position: absolute; left: calc(92 * var(--u)); top: calc(206 * var(--u));
-  width: calc(164 * var(--u)); height: calc(114 * var(--u));
+  width: calc(180 * var(--u)); height: calc(125 * var(--u));
   min-width: 48px; min-height: 34px;
   border: 1px solid rgba(237, 227, 218, .18);
   background: var(--dark) center / cover no-repeat;
@@ -830,7 +830,7 @@ html.js .page.pre .fx { opacity: 0; transform: translateY(16px); }
 
   .title { left: 18px; right: 18px; top: 118px; white-space: normal; font-size: min(26px, 6.4vw); }
   .body { left: 18px; top: 166px; width: calc(58vw - 18px); font-size: 12.5px; }
-  .card { left: auto; right: 18px; top: 166px; width: 34vw; height: 24vw; }
+  .card { left: auto; right: 18px; top: 166px; width: 36vw; height: 25vw; }
 
   .glyphs { left: 18px; top: 94px; flex-direction: row; gap: 12px; }
   .glyphs svg { width: 13px; height: 13px; }
