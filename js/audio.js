@@ -23,6 +23,7 @@
   var ctx = null;
   var started = false;   // true once any page sound has been played
   var current = null;    // the page whose song is playing now
+  var playbackRequest = 0; // invalidates an autoplay request when another page is selected
 
   function getCtx() {
     if (!ctx) {
@@ -74,6 +75,7 @@
   }
 
   function play(kind) {
+    var request = ++playbackRequest;
     started = true;
     current = kind;
     paint();
@@ -85,7 +87,10 @@
     try {
       a.currentTime = 0;
       var p = a.play();
-      if (p && p.catch) p.catch(function () { synth(kind); });
+      if (p && p.catch) p.catch(function () {
+        if (request !== playbackRequest) return;
+        synth(kind);
+      });
     } catch (e) { synth(kind); }
   }
 
@@ -128,6 +133,7 @@
     } else {
       muted = true;
       try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      playbackRequest++;
       stopAll();
       paint();
     }
@@ -154,14 +160,31 @@
   }
   (function autoStart() {
     if (muted) return;
-    var a = load(firstPage());
+    var kind = firstPage();
+    var request = playbackRequest;
+    var a = load(kind);
     if (!a) return;
     var p;
     try { p = a.play(); } catch (e) { startOnFirstTouch(); return; }
     if (p && p.then) {
-      p.then(function () { started = true; current = firstPage(); paint(); }).catch(startOnFirstTouch);
+      p.then(function () {
+        if (request !== playbackRequest) {
+          if (current !== kind || muted) {
+            a.pause();
+            try { a.currentTime = 0; } catch (e) {}
+          }
+          return;
+        }
+        started = true;
+        current = kind;
+        paint();
+      }).catch(function () {
+        if (request === playbackRequest) startOnFirstTouch();
+      });
     } else {
-      started = true; current = firstPage(); paint();
+      if (request === playbackRequest) {
+        started = true; current = kind; paint();
+      }
     }
   })();
 
