@@ -1,14 +1,18 @@
-/* audio.js — page-switch sounds.
-   Click Home / About / Projects / Fanart  -> the SAME sound (assets/audio/nav.mp3)
-   Click Contact                           -> a DIFFERENT sound (assets/audio/contact.mp3)
-   If a file is missing, a short synthesized sound is used instead, so it never stays silent. */
+/* audio.js — page-switch sounds. Every page has its OWN sound:
+   Home -> home.mp3, About -> about.mp3, Projects -> projects.mp3,
+   Fanart -> fanart.mp3, Contact -> contact.mp3   (all in assets/audio/)
+   If a file is missing, a short synthesized beep is used instead. */
 (function () {
   "use strict";
 
-  var SOUNDS = {
-    nav:     "assets/audio/nav.mp3",      // Home, About, Projects, Fanart
-    contact: "assets/audio/contact.mp3"   // Contact only
+    var SOUNDS = {
+    home:     "assets/audio/home.mp4",
+    about:    "assets/audio/about.mpeg",
+    projects: "assets/audio/projects.mp4",
+    fanart:   "assets/audio/fanart.mp3",
+    contact:  "assets/audio/contact.mp3"
   };
+  var BEEPS = { home: [220, 330], about: [262, 392], projects: [294, 440], fanart: [330, 494], contact: [660, 880] };
   var VOLUME = 0.6;
   var KEY = "site-sound-muted";
 
@@ -17,6 +21,7 @@
 
   var cache = {};
   var ctx = null;
+  var started = false;   // true once any page sound has been played
 
   function getCtx() {
     if (!ctx) {
@@ -27,16 +32,16 @@
     return ctx;
   }
 
-  /* Fallback: two short synthesized sounds (a low "whoosh" and a bright two-note chime). */
+  /* Fallback: short synthesized two-note beep, different pitch for each page. */
   function synth(kind) {
     var ac = getCtx();
     if (!ac) return;
     var t = ac.currentTime;
-    var notes = kind === "contact" ? [660, 880] : [180, 120];
+    var notes = BEEPS[kind] || [440, 550];
     notes.forEach(function (f, i) {
       var o = ac.createOscillator();
       var g = ac.createGain();
-      o.type = kind === "contact" ? "sine" : "sawtooth";
+      o.type = "sine";
       o.frequency.setValueAtTime(f, t + i * 0.12);
       g.gain.setValueAtTime(0.0001, t + i * 0.12);
       g.gain.exponentialRampToValueAtTime(0.18 * VOLUME, t + i * 0.12 + 0.02);
@@ -48,6 +53,7 @@
   }
 
   function load(kind) {
+    if (!SOUNDS[kind]) return null;
     if (cache[kind]) return cache[kind];
     var a = new Audio(SOUNDS[kind]);
     a.preload = "auto";
@@ -58,9 +64,20 @@
     return a;
   }
 
+  /* Stop whatever is playing, so the old page's song never keeps going. */
+  function stopAll() {
+    Object.keys(cache).forEach(function (k) {
+      cache[k].pause();
+      try { cache[k].currentTime = 0; } catch (e) {}
+    });
+  }
+
   function play(kind) {
+    started = true;
+    stopAll();
     if (muted) return;
     var a = load(kind);
+    if (!a) return;
     if (a._failed) { synth(kind); return; }
     try {
       a.currentTime = 0;
@@ -73,12 +90,12 @@
   document.addEventListener("click", function (e) {
     var link = e.target.closest && e.target.closest(".nav a[data-page], .mmenu a[data-page]");
     if (!link) return;
-    play(link.getAttribute("data-page") === "contact" ? "contact" : "nav");
+    play(link.getAttribute("data-page"));
   }, true); /* true = capture phase: runs before the router's own click handler */
 
   /* Start loading the files after the first interaction so they are ready instantly. */
   window.addEventListener("pointerdown", function once() {
-    load("nav"); load("contact");
+    Object.keys(SOUNDS).forEach(load);
     window.removeEventListener("pointerdown", once);
   }, { once: true });
 
@@ -98,6 +115,35 @@
   });
   paint();
   document.body.appendChild(btn);
+
+  /* Play the page's song as soon as the site opens.
+     Browsers block sound until the visitor interacts, so if autoplay is refused
+     the song starts on the very first click, tap or key press. */
+  function firstPage() {
+    var h = (location.hash || "").replace("#", "");
+    return SOUNDS[h] ? h : "home";
+  }
+  function startOnFirstTouch() {
+    function go() {
+      document.removeEventListener("click", go, true);
+      document.removeEventListener("keydown", go, true);
+      if (!started) play(firstPage());   // a nav click has already played its own song
+    }
+    document.addEventListener("click", go, true);
+    document.addEventListener("keydown", go, true);
+  }
+  (function autoStart() {
+    if (muted) return;
+    var a = load(firstPage());
+    if (!a) return;
+    var p;
+    try { p = a.play(); } catch (e) { startOnFirstTouch(); return; }
+    if (p && p.then) {
+      p.then(function () { started = true; }).catch(startOnFirstTouch);
+    } else {
+      started = true;
+    }
+  })();
 
   window.SiteAudio = { play: play };
   console.log("[audio.js] loaded");
