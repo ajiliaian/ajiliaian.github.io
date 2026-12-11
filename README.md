@@ -11,7 +11,7 @@ It is themed after House Targaryen from Game of Thrones: black stone, fire and d
 | Page | What is on it |
 |---|---|
 | Home | Cinematic entrance: my name behind two hills, a sword burning in a pyre, my profile photo and four highlights |
-| About | My background, education and courses, as cards that catch fire on hover |
+| About | A gamified quest map of my journey from 2015 to today: travel the road, light the beacons, earn XP, ranks and badges. Plus a character sheet with my skills and languages |
 | Projects | Project 1 (Logic Gates), Project 2 (Hour of Code) and Project 3 (Robotics), each with title, description and video, plus a link to this repository |
 | Fanart | A 3D rotating gallery of fanart |
 | Contact | LinkedIn and GitHub |
@@ -30,12 +30,26 @@ css/style.css       theme, layout, page styles, phone and reduced-motion rules
 js/entrance.js      asset paths, contact details, Home entrance animation, embers
 js/pyre.js          Home background: sword planted in a burning pyre
 js/transition.js    hash router and the dot-dragon page transition
-js/pages.js         menu, About fire cards, project videos, Fanart gallery, Contact
+js/about-map.js     About quest map: road layout, travel, XP, ranks and badges
+js/pages.js         menu, project videos, Fanart gallery, Contact
 assets/img/         images (profile photo, fanart)
 ```
 
 Each script is wrapped in its own function scope and exposes one small object (`window.Entrance`,
 `window.Pyre`, `window.Fanart`, …), so the modules don't leak variables into each other.
+
+## Edit the About map
+
+Each milestone is an `<li>` inside `<ol class="q-list">` in `index.html`, in date order:
+
+```html
+<li data-type="work" data-year="2026" data-when="Oct 2026 – Present" data-short="AlovCloud">
+  <h4>Front-End / Web Developer</h4><p class="q-l-org">AlovCloud · Oct 2026 – Present</p><p>What I did there.</p>
+</li>
+```
+
+`data-type` is one of `edu`, `cert`, `code`, `volunteer`, `envoy` or `work`; it picks the icon and the badge.
+`data-short` is the label under the beacon. Add or remove items and the map redraws itself.
 
 ## Images
 
