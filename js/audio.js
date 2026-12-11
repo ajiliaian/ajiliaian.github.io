@@ -1,11 +1,11 @@
 /* audio.js — page-switch sounds. Every page has its OWN sound:
-   Home -> home.mp3, About -> about.mp3, Projects -> projects.mp3,
+   Home -> home.mp4, About -> about.mpeg, Projects -> projects.mp4,
    Fanart -> fanart.mp3, Contact -> contact.mp3   (all in assets/audio/)
    If a file is missing, a short synthesized beep is used instead. */
 (function () {
   "use strict";
 
-    var SOUNDS = {
+  var SOUNDS = {
     home:     "assets/audio/home.mp4",
     about:    "assets/audio/about.mpeg",
     projects: "assets/audio/projects.mp4",
@@ -22,6 +22,7 @@
   var cache = {};
   var ctx = null;
   var started = false;   // true once any page sound has been played
+  var current = null;    // the page whose song is playing now
 
   function getCtx() {
     if (!ctx) {
@@ -74,6 +75,7 @@
 
   function play(kind) {
     started = true;
+    current = kind;
     stopAll();
     if (muted) return;
     var a = load(kind);
@@ -92,6 +94,13 @@
     if (!link) return;
     play(link.getAttribute("data-page"));
   }, true); /* true = capture phase: runs before the router's own click handler */
+
+  /* Also follow the page itself (back/forward buttons, logo, links inside pages):
+     whenever the page changes, stop the old song and play the new page's song. */
+  window.addEventListener("hashchange", function () {
+    var page = (location.hash || "").replace("#", "");
+    if (SOUNDS[page] && page !== current) play(page);
+  });
 
   /* Start loading the files after the first interaction so they are ready instantly. */
   window.addEventListener("pointerdown", function once() {
@@ -139,9 +148,9 @@
     var p;
     try { p = a.play(); } catch (e) { startOnFirstTouch(); return; }
     if (p && p.then) {
-      p.then(function () { started = true; }).catch(startOnFirstTouch);
+      p.then(function () { started = true; current = firstPage(); }).catch(startOnFirstTouch);
     } else {
-      started = true;
+      started = true; current = firstPage();
     }
   })();
 
