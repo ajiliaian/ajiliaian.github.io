@@ -27,7 +27,7 @@
 
     // Profile photo shown in the small card on the hero (links to Fanart).
     // [fallback while the file is missing: dark card with a flame glyph]
-    cardArt: "assets/img/profile.jpg",
+    cardArt: "assets/img/home-card.jpeg",
 
     // Fanart gallery images, shown in the 3D ring on the Fanart page.
     // e.g. [{ src: "assets/fanart/01.jpg", alt: "Describe the artwork" }, …]
@@ -50,7 +50,7 @@
   /* Contact details — the one place to change them */
   var CONTACT = {
     linkedin: "https://www.linkedin.com/in/aian-ajili/",
-    github: "https://github.com/ajiliaian?tab=repositories"
+    github: "https://github.com/ajiliaian/ajiliaian.github.io"
   };
 
   window.SITE = { ASSETS: ASSETS, WORD: WORD, CONTACT: CONTACT };

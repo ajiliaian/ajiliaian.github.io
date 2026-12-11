@@ -57,7 +57,7 @@ Image paths live in the `ASSETS` object at the top of `js/entrance.js`:
 
 | Key | File |
 |---|---|
-| `cardArt` | `assets/img/profile.jpg`, my profile photo on Home |
+| `cardArt` | `assets/img/profile.jpeg`, my profile photo on Home |
 | `fanart` | `[{ src: "assets/img/fanart/01.jpg", alt: "…" }, …]` |
 | `heroPlate`, `mounds`, `dragonSilhouette` | optional; the site draws its own versions in code when empty |
 
