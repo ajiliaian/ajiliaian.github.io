@@ -32,7 +32,16 @@
     // Fanart gallery images, shown in the 3D ring on the Fanart page.
     // e.g. [{ src: "assets/fanart/01.jpg", alt: "Describe the artwork" }, …]
     // [fallback: empty gold frames]
-    fanart: []
+    fanart: [
+      { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaIHIrFzO-oZeCjjfmiA1YMITtHl5Huar-Rx8s1K90aA&s=10", alt: "Fanart artwork 1" },
+      { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJmWQLAhCkvViD26QSdhiinhF3SanU0Ucf9hPAbfyyWw&s=10", alt: "Fanart artwork 2" },
+      { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBMm9xbhGIVGgmbOT-5sxngcef9Gl2BJLV-rPq6cEXvA&s=10", alt: "Fanart artwork 3" },
+      { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT93hSIB3NO5w3VOEMhJP_dRZ5KwoMNnrZxxRZnLzOj5g&s=10", alt: "Fanart artwork 4" },
+      { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDVhcZYzRIo5GGR2P-oS7THPKejZ9fwVq04djw3escCA&s=10", alt: "Fanart artwork 5" },
+      { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiTQyVM8QCPeXwtmP2qaCSDcH9Mo2tAftPpFLZeQVYQQ&s=10", alt: "Fanart artwork 6" },
+      { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTor6P06eZCBXa3t43c5SxUzpeFPUrPBX7jhgLsagPUNZoDkcdHktLWOlw&s=10", alt: "Fanart artwork 7" },
+      {src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIM1t6zilBkR0cEauqEziEelsMsADXFPK6Xvnjx-LbWA&s=10", alt: "Fanart artwork 8" }
+    ]  
   };
 
   /* The big word behind the mounds */

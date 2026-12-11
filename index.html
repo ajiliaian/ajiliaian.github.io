@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Onest:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/audio-portrait.css">
 </head>
 <body>
 
@@ -132,9 +133,15 @@
         </ul>
       </div>
       <div class="q-board">
-        <div class="q-map" tabindex="0" role="group" aria-roledescription="map" aria-label="Quest map of my journey, from 2015 to today. Use the arrow keys to travel between milestones.">
-          <div class="q-scroll"><svg class="q-svg" aria-hidden="true"></svg></div>
-          <p class="q-toast" role="status" aria-live="polite"></p>
+                <div class="q-map-row">
+          <div class="q-map" tabindex="0" role="group" aria-roledescription="map" aria-label="Quest map of my journey, from 2015 to today. Use the arrow keys to travel between milestones.">
+            <div class="q-scroll"><svg class="q-svg" aria-hidden="true"></svg></div>
+            <p class="q-toast" role="status" aria-live="polite"></p>
+          </div>
+          <figure class="q-photo">
+            <img src="assets/img/profile.jpg" alt="Aian Ajili" loading="lazy">
+            <figcaption>Aian Ajili</figcaption>
+          </figure>
         </div>
         <div class="q-card fire-card">
           <div class="fire-in">
@@ -374,5 +381,6 @@
 <script src="js/about-map.js"></script>
 <script src="js/pages.js"></script>
 <script src="js/transition.js"></script>
+<script src="js/audio.js"></script>
 </body>
 </html>
