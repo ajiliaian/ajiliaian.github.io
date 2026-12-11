@@ -76,6 +76,7 @@
   function play(kind) {
     started = true;
     current = kind;
+    paint();
     stopAll();
     if (muted) return;
     var a = load(kind);
@@ -114,13 +115,22 @@
   btn.className = "snd-btn";
   function paint() {
     btn.setAttribute("aria-pressed", muted ? "true" : "false");
-    btn.setAttribute("aria-label", muted ? "Turn page sounds on" : "Turn page sounds off");
-    btn.textContent = muted ? "🔇" : "🔊";
+    btn.setAttribute("aria-label", muted ? "Turn page sounds on" : (started ? "Turn page sounds off" : "Start page sounds"));
+    btn.textContent = muted ? "🔇" : (started ? "🔊" : "▶");
   }
   btn.addEventListener("click", function () {
-    muted = !muted;
-    try { localStorage.setItem(KEY, muted ? "1" : "0"); } catch (e) {}
-    paint();
+    if (muted) {
+      muted = false;
+      try { localStorage.setItem(KEY, "0"); } catch (e) {}
+      play(current || firstPage());
+    } else if (!started) {
+      play(current || firstPage());
+    } else {
+      muted = true;
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      stopAll();
+      paint();
+    }
   });
   paint();
   document.body.appendChild(btn);
@@ -133,10 +143,11 @@
     return SOUNDS[h] ? h : "home";
   }
   function startOnFirstTouch() {
-    function go() {
+    function go(e) {
       document.removeEventListener("click", go, true);
       document.removeEventListener("keydown", go, true);
-      if (!started) play(firstPage());   // a nav click has already played its own song
+      var onSoundButton = e.target && e.target.closest && e.target.closest(".snd-btn");
+      if (!started && !onSoundButton) play(firstPage());   // the button starts playback in its own handler
     }
     document.addEventListener("click", go, true);
     document.addEventListener("keydown", go, true);
@@ -148,9 +159,9 @@
     var p;
     try { p = a.play(); } catch (e) { startOnFirstTouch(); return; }
     if (p && p.then) {
-      p.then(function () { started = true; current = firstPage(); }).catch(startOnFirstTouch);
+      p.then(function () { started = true; current = firstPage(); paint(); }).catch(startOnFirstTouch);
     } else {
-      started = true; current = firstPage();
+      started = true; current = firstPage(); paint();
     }
   })();
 

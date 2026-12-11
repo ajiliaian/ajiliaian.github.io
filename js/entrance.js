@@ -50,7 +50,7 @@
   /* Contact details — the one place to change them */
   var CONTACT = {
     linkedin: "https://www.linkedin.com/in/aian-ajili/",
-    github: "https://github.com/ajiliaian"
+    github: "https://github.com/ajiliaian?tab=repositories"
   };
 
   window.SITE = { ASSETS: ASSETS, WORD: WORD, CONTACT: CONTACT };
