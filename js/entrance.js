@@ -40,7 +40,6 @@
 
   /* Contact details — the one place to change them */
   var CONTACT = {
-    email: "[email removed]",
     linkedin: "https://www.linkedin.com/in/aian-ajili/",
     github: "https://github.com/ajiliaian"
   };
@@ -86,8 +85,8 @@
   /* ---------- contact ---------- */
   function pretty(url) { return String(url).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); }
   function applyContact() {
-    var href = { email: 'mailto:' + CONTACT.email, linkedin: CONTACT.linkedin, github: CONTACT.github };
-    var text = { email: CONTACT.email, linkedin: pretty(CONTACT.linkedin), github: pretty(CONTACT.github) };
+    var href = { linkedin: CONTACT.linkedin, github: CONTACT.github };
+    var text = { linkedin: pretty(CONTACT.linkedin), github: pretty(CONTACT.github) };
     document.querySelectorAll('[data-contact]').forEach(function (a) {
       var k = a.getAttribute('data-contact');
       if (href[k]) a.setAttribute('href', href[k]);

@@ -1,5 +1,5 @@
 /* =====================================================================
-   pages.js — menu overlay, Fanart 3D gallery, Contact page helpers
+   pages.js — menu overlay, project videos, Fanart 3D gallery, Contact flame dots
    Exposes window.Fanart (prepare / enter / pause / resume).
    ===================================================================== */
 (function () {
@@ -39,30 +39,7 @@
   }
   window.SiteMenu = { open: openMenu, close: closeMenu };
 
-  /* ---------------- contact: copy email + flame dots ---------------- */
-  function copyText(v) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(v);
-    return new Promise(function (res, rej) {
-      var ta = document.createElement('textarea');
-      ta.value = v; ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); }
-      document.body.removeChild(ta);
-    });
-  }
-  document.querySelectorAll('[data-copy]').forEach(function (b) {
-    var label = b.textContent;
-    b.addEventListener('click', function () {
-      var v = SITE.CONTACT[b.getAttribute('data-copy')];
-      if (!v) return;
-      copyText(v).then(function () {
-        b.textContent = 'COPIED';
-        clearTimeout(b._t);
-        b._t = setTimeout(function () { b.textContent = label; }, 1500);
-      }, function () {});
-    });
-  });
+  /* ---------------- contact: flame dots ---------------- */
   if (!RM.matches) {
     document.querySelectorAll('.c-ico').forEach(function (ico) {
       for (var i = 0; i < 8; i++) {                       // max 12 dots per row

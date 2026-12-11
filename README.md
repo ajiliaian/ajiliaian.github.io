@@ -14,7 +14,7 @@ It is themed after House Targaryen from Game of Thrones: black stone, fire and d
 | About | My background, education and courses, as cards that catch fire on hover |
 | Projects | Project 1 (Logic Gates), Project 2 (Hour of Code) and Project 3 (Robotics), each with title, description and video, plus a link to this repository |
 | Fanart | A 3D rotating gallery of fanart |
-| Contact | LinkedIn, GitHub and email |
+| Contact | LinkedIn and GitHub |
 
 Every page has the navigation bar at the top, and the inner pages end with a footer that links to this repository.
 Switching pages plays a transition where a dragon made of dots burns the old page away.
